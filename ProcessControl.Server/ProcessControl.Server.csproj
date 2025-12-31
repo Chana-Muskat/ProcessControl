@@ -6,9 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <SpaRoot>..\processcontrol.client</SpaRoot>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
-    <SpaProxyServerUrl>https://localhost:505
-    
-3</SpaProxyServerUrl>
+    <SpaProxyServerUrl>http://localhost:4200</SpaProxyServerUrl>
   </PropertyGroup>
 
   <ItemGroup>

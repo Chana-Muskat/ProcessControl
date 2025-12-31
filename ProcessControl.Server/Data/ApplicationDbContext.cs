@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ProcessControl.Server.Models.Ramdor;
+using ProcessControl.Server.Models.Netzer;
+using ProcessControl.Server.Models;
 
 namespace ProcessControl.Server.Data
 {
@@ -14,6 +16,17 @@ namespace ProcessControl.Server.Data
         public DbSet<RamOrdStages> RamOrdStages { get; set; }
         public DbSet<RamOrders> RamOrders { get; set; }
         public DbSet<RamStagesPerOrd> RamStagesPerOrd { get; set; }
+
+        //Netzer
+        public DbSet<NetzStages> NetzStages { get; set; }
+
+        //Netzer invoices
+        public DbSet<NetzInvoices> NetzInvoices { get; set; }
+        public DbSet<NetzStagesPerIv> NetzStagesPerIv { get; set; }
+
+        //Netzer cars
+        public DbSet<NetzCars> NetzCars { get; set; }
+        public DbSet<NetzStagesPerCar> NetzStagesPerCar { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -55,6 +68,51 @@ namespace ProcessControl.Server.Data
              .WithMany(s => s.RamStagePerOrd)
              .HasForeignKey(i => i.StageIdf)
              .OnDelete(DeleteBehavior.Restrict);
+
+
+
+
+            // NetzInvoices -> StatusIv (optional)
+            modelBuilder.Entity<NetzInvoices>()
+                .HasOne(n => n.StatusIv)
+                .WithMany(s => s.NetzInvoices) 
+                .HasForeignKey(n => n.StatusIvIdf);
+
+            // NetzStagesPerIv -> NetzInvoices (Invoice)
+            modelBuilder.Entity<NetzStagesPerIv>()
+                .HasOne(n => n.Invoice)
+                .WithMany(i => i.NetzStagesPerIv)
+                .HasForeignKey(n => n.InvoiceIdf)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // NetzStagesPerIv -> NetzIvStages (Stage)
+            modelBuilder.Entity<NetzStagesPerIv>()
+                .HasOne(n => n.Stage)
+                .WithMany(s => s.NetzStagesPerIv)
+                .HasForeignKey(n => n.StageIdf)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+            // NetzCars -> StatusIv (optional)
+            modelBuilder.Entity<NetzCars>()
+               .HasOne(n => n.StatusIv)
+               .WithMany(s => s.NetzCars)
+               .HasForeignKey(n => n.StatusIvIdf);
+
+            // NetzStagesPerCar -> NetzCars (Car)
+            modelBuilder.Entity<NetzStagesPerCar>()
+                .HasOne(n => n.Car)
+                .WithMany(c => c.NetzStagesPerCar)
+                .HasForeignKey(n => n.CarIdf)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // NetzStagesPerCar -> NetzStages (Stage)
+            modelBuilder.Entity<NetzStagesPerCar>()
+                .HasOne(n => n.Stage)
+                .WithMany(s => s.NetzStagesPerCar)
+                .HasForeignKey(n => n.StageIdf)
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

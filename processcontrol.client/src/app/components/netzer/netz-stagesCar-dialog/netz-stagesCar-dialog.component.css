@@ -1,0 +1,118 @@
+button, input, select, textarea {
+  font-family: 'Varela Round', sans-serif;
+  /* פונט אחיד גם לכפתורים */
+}
+
+.mat-dialog-container {
+  border-radius: 30px; /* פינות מעוגלות */
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3); /* צל */
+  background: #ffffff;
+  padding: 20px;
+}
+
+.bgAll {
+  /*  background: #f5f8f2;
+  border-collapse: collapse;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);*/
+}
+
+.title {
+  color: #003b29;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.content {
+  background: #f5f8f2;
+  padding: 15px;
+  border-radius: 8px;
+  border-radius: 12px; /* מעגל פינות */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* צל */
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  position: relative;
+  flex-direction: row-reverse;
+}
+
+.circle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-left: 10px;
+}
+
+.line {
+  width: 2px;
+  height: 30px;
+  background: #ccc;
+  position: absolute;
+  top: 30px;
+}
+
+.circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.completed .circle {
+  background: #004B3E;
+}
+
+.checkmark {
+  font-size: 1.2rem;
+}
+
+.stage-info {
+  margin-right: 10px;
+  font-size: 1rem;
+  color: #004B3E;
+  text-align: right;
+}
+
+.no-stages {
+  text-align: center;
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.close-btn {
+  background: #004B3E;
+  color: white;
+  padding: 8px 30px;
+  border-radius: 4px;
+  font-size: 18px;
+  border-radius: 12px; /* מעגל פינות */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* צל */
+}
+
+  .close-btn:hover {
+    background: #B5D838;
+  }

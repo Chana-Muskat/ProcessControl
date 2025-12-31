@@ -1,0 +1,9 @@
+
+
+<div>{{res}}</div>
+<netz-car-filter (filterChanged)="onFilterChange($event)"></netz-car-filter>
+<netz-car-list [cars]="filteredCars"></netz-car-list>
+<button class="loadMore-btn" (click)="loadMore()">טען עוד</button>
+<div class="spinner-container" *ngIf="isLoading">
+  <img src="../../../assets/animation/ratag-loader.gif" class="loading-gif" />
+</div>

@@ -1,0 +1,27 @@
+
+  <!--<h1>רשימת חשבוניות</h1>-->
+ <table>
+    <thead>
+      <tr>
+        <!--<th>מזהה חשבונית</th>-->
+        <th>סטטוס</th>
+        <th>תאריך</th>
+        <th>מס' חשבונית</th>
+        <th>מס' ספק</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let invoice of invoices" (click)="showStages(invoice.invoiceId)" [class]="invoice.rowClass">
+        <td>
+          <button *ngIf="invoice.statusIvIdf === 3" (click)="markAsCompleted(invoice, $event)" class="mark-done-button">
+            סמן כהסתיים
+          </button>
+          {{ invoice.statusDescription }}
+        </td>
+        <td>{{ invoice.startDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ invoice.invoiceNum }}</td>
+        <td>{{ invoice.supNum }}</td>
+      </tr>
+    </tbody>
+  </table>
+

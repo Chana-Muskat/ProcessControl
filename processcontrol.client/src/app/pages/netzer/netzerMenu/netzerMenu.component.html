@@ -1,0 +1,24 @@
+
+  <div class="dashboard">
+    <!--<p>this page: {{ title }} </p>-->
+    <div class="buttons">
+      <button [routerLink]="['/netzer', 'netzerSup']"
+              (click)="selectButton('ספקים')"
+              [ngClass]="{ 'active': selectedButton === 'ספקים' }">
+        ספקים
+      </button>
+      <button [routerLink]="['/netzer', 'netzerCar']"
+              (click)="selectButton('רכבים')"
+              [ngClass]="{ 'active': selectedButton === 'רכבים' }">
+        רכבים
+      </button>
+      <button [routerLink]="['/netzer', 'netzerIv']"
+              (click)="selectButton('חשבוניות')"
+              [ngClass]="{ 'active': selectedButton === 'חשבוניות' }">
+        חשבוניות
+      </button>
+
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+

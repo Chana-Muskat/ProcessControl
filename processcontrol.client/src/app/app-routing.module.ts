@@ -1,14 +1,24 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { Netzer } from './components/netzer/netzer.component';
-import { NetzerIv } from './components/netzer/netzerIv.component';
 import { Ramdor } from './pages/ramdor/ramdor.component';
 import { RamdorIv } from './pages/ramdorIv/ramdorIv.component';
+import { NetzerMenu } from './pages/netzer/netzerMenu/netzerMenu.component'; 
+import { NetzerIv } from './pages/netzer/netzerIv/netzerIv.component';
+import { NetzerCar } from './pages/netzer/netzerCar/netzerCar.component';
+
 import { AppComponent } from './app.component';
 import { RamdorOrd } from './pages/ramdorOrd/ramdorOrd.component';
 
 const routes: Routes = [
-  { path: 'netzer', component: Netzer },
+  {
+    path: 'netzer', component: NetzerMenu,
+    children: [
+      //{ path: '', redirectTo: 'netzerIv', pathMatch: 'full' },
+      { path: 'netzerIv', component: NetzerIv },
+      { path: 'netzerCar', component: NetzerCar },
+      //{ path: 'netzerSup', component: NetzerIv }
+    ]
+  },
   {
     path: 'ramdor', component: Ramdor,
     children: [

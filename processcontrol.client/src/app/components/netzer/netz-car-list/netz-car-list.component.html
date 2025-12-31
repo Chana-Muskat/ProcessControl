@@ -1,0 +1,28 @@
+<!--<h1>רשימת רכבים</h1>-->
+<table>
+  <thead>
+    <tr>
+      <!--<th>מזהה רכב</th>-->
+      <th>סטטוס</th>
+      <th>תאריך</th>
+      <th>מס' עובד</th>
+      <th>מס' רכב</th>
+      <th>מס' מקט</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let car of cars" (click)="showStages(car.carId)" [class]="car.rowClass">
+      <td class="status-cell">
+        <button *ngIf="car.statusIvIdf === 3" (click)="markAsCompleted(car, $event)" class="mark-done-button">
+          סמן כהסתיים
+        </button>
+        {{ car.statusDescription}}
+      </td>
+      <td>{{ car.startDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+      <td>{{ car.employeeNum }}</td>
+      <td>{{ car.carNum }}</td>
+      <td>{{ car.partNum }}</td>
+    </tr>
+  </tbody>
+</table>
+

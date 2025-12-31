@@ -8,7 +8,10 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\processcontrol.client\browser\</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="src\app\components\netzer\netz-stagesIv-dialog\" />
     <Folder Include="src\app\NewFolder\" />
+    <Folder Include="src\app\pages\netzer\netzerSup\" />
+    <Folder Include="src\app\pages\netzer\netzerCar\" />
     <Folder Include="src\NewFolder\" />
   </ItemGroup>
 </Project>
